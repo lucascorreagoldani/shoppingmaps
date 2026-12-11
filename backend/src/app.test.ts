@@ -123,6 +123,13 @@ describe("ShoppingMaps API contract tests", () => {
       mallRepo,
     }).build();
 
+    const rootRes = await app.inject({ method: "GET", url: "/" });
+    expect(rootRes.statusCode).toBe(200);
+    expect(rootRes.json()).toMatchObject({
+      service: "shoppingmaps-api",
+      status: "ok",
+    });
+
     const healthRes = await app.inject({ method: "GET", url: "/health" });
     expect(healthRes.statusCode).toBe(200);
     expect(healthRes.json()).toMatchObject({

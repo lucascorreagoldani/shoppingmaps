@@ -104,6 +104,20 @@ export class FastifyAppBuilder {
     const healthController = new HealthController(database, cache);
     const mallController = new MallController(mallService);
 
+    app.get("/", async () => ({
+      service: "shoppingmaps-api",
+      name: "ShoppingMaps API",
+      status: "ok",
+      version: "1.0.0",
+      endpoints: {
+        health: "/health",
+        malls: "/v1/malls",
+        mallBySlug: "/v1/malls/:slug",
+        mallVersion: "/v1/malls/:slug/version",
+        mallStores: "/v1/malls/:slug/stores",
+      },
+    }));
+
     app.get("/health", healthController.check);
 
     for (const prefix of ["/v1", ""]) {
