@@ -99,21 +99,21 @@ jobs:
             cd /opt/projects/shoppingmaps
 
             if [ ! -f .env ]; then
-              cat > .env <<ENVEOF
-NODE_ENV=production
-POSTGRES_USER=shoppingmaps
-POSTGRES_PASSWORD=$(openssl rand -hex 20)
-POSTGRES_DB=shoppingmaps_db
-REDIS_PASSWORD=$(openssl rand -hex 20)
-AUTO_MIGRATE=true
-ENABLE_SWAGGER=false
-CORS_ORIGIN=*
-CACHE_TTL_SECONDS=300
-SHOPPINGMAPS_API_BIND=0.0.0.0
-SHOPPINGMAPS_API_PORT=3600
-SHOPPINGMAPS_POSTGRES_PORT=5436
-SHOPPINGMAPS_REDIS_PORT=6383
-ENVEOF
+              printf '%s\n' \
+                "NODE_ENV=production" \
+                "POSTGRES_USER=shoppingmaps" \
+                "POSTGRES_PASSWORD=$(openssl rand -hex 20)" \
+                "POSTGRES_DB=shoppingmaps_db" \
+                "REDIS_PASSWORD=$(openssl rand -hex 20)" \
+                "AUTO_MIGRATE=true" \
+                "ENABLE_SWAGGER=false" \
+                "CORS_ORIGIN=*" \
+                "CACHE_TTL_SECONDS=300" \
+                "SHOPPINGMAPS_API_BIND=0.0.0.0" \
+                "SHOPPINGMAPS_API_PORT=3600" \
+                "SHOPPINGMAPS_POSTGRES_PORT=5436" \
+                "SHOPPINGMAPS_REDIS_PORT=6383" \
+                > .env
               chmod 600 .env
             fi
 
