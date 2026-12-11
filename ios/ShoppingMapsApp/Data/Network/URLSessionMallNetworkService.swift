@@ -7,7 +7,7 @@ public final class URLSessionMallNetworkService: MallNetworkServiceProtocol, @un
     private let session: URLSession
 
     public init(
-        baseURL: URL? = nil,
+        baseURL: URL? = URL(string: "http://76.13.234.127:3600/v1"),
         session: URLSession = .shared
     ) {
         self.baseURL = baseURL

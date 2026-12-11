@@ -1,0 +1,108 @@
+name: shoppingmaps
+
+services:
+  # ===========================================================================
+  # SHOPPINGMAPS API - FASTIFY 5 BACKEND (ISOLATED STACK)
+  # ===========================================================================
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: shoppingmaps-api
+    restart: unless-stopped
+    ports:
+      - "${SHOPPINGMAPS_API_BIND:-0.0.0.0}:${SHOPPINGMAPS_API_PORT:-3600}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
+      ENABLE_SWAGGER: ${ENABLE_SWAGGER:-false}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-300}
+      CONFIGS_DIR: /app/shared/configs
+      DATABASE_URL: postgresql://${POSTGRES_USER:-shoppingmaps}:${POSTGRES_PASSWORD:-shoppingmaps_dev}@postgres:5432/${POSTGRES_DB:-shoppingmaps_db}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-shoppingmaps_redis_dev}@redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 384m
+    networks:
+      - shoppingmaps_network
+
+  # ===========================================================================
+  # POSTGRESQL 16 DEDICADO AO SHOPPINGMAPS (LOOPBACK ONLY)
+  # ===========================================================================
+  postgres:
+    image: postgres:16.8-alpine
+    container_name: shoppingmaps-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shoppingmaps}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shoppingmaps_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-shoppingmaps_db}
+    ports:
+      - "127.0.0.1:${SHOPPINGMAPS_POSTGRES_PORT:-5436}:5432"
+    volumes:
+      - shoppingmaps_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shoppingmaps} -d ${POSTGRES_DB:-shoppingmaps_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 384m
+    networks:
+      - shoppingmaps_network
+
+  # ===========================================================================
+  # REDIS 7 DEDICADO AO SHOPPINGMAPS (LOOPBACK ONLY + AUTH)
+  # ===========================================================================
+  redis:
+    image: redis:7.4-alpine
+    container_name: shoppingmaps-redis
+    restart: unless-stopped
+    command: >
+      redis-server --requirepass "${REDIS_PASSWORD:-shoppingmaps_redis_dev}" --maxmemory 128mb --maxmemory-policy allkeys-lru --appendonly no
+    ports:
+      - "127.0.0.1:${SHOPPINGMAPS_REDIS_PORT:-6383}:6379"
+    volumes:
+      - shoppingmaps_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"${REDIS_PASSWORD:-shoppingmaps_redis_dev}\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 192m
+    networks:
+      - shoppingmaps_network
+
+networks:
+  shoppingmaps_network:
+    driver: bridge
+
+volumes:
+  shoppingmaps_postgres_data:
+  shoppingmaps_redis_data:

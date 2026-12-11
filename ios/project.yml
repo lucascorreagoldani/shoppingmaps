@@ -16,6 +16,8 @@ targets:
       path: ShoppingMapsApp/Info.plist
       properties:
         CFBundleDisplayName: "ShoppingMaps"
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
         UILaunchScreen: {}
         UIRequiresFullScreen: true
         UISupportedInterfaceOrientations:

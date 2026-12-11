@@ -1,0 +1,146 @@
+name: Deploy ShoppingMaps Backend to VPS
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-shoppingmaps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Typecheck, Testes & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Validar & Compilar Back-End
+        run: |
+          cd backend
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Empacotar Stack Isolada
+        run: |
+          tar -czf shoppingmaps.tar.gz \
+            backend/src/ \
+            backend/package*.json \
+            backend/tsconfig.json \
+            backend/Dockerfile \
+            backend/.env.example \
+            shared/configs/ \
+            infra/ \
+            docker-compose.yml
+
+      - name: Upload Artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: shoppingmaps-artifacts
+          path: shoppingmaps.tar.gz
+          retention-days: 1
+
+  deploy-vps:
+    name: Deploy Isolado na VPS (vcguide-vps)
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: ${{ always() && (needs.build-and-test.result == 'success') }}
+
+    steps:
+      - name: Download Artefato
+        uses: actions/download-artifact@v4
+        with:
+          name: shoppingmaps-artifacts
+
+      - name: Configurar SSH da VPS
+        env:
+          SSH_KEY: ${{ secrets.DEV_RYZEN_SSH_KEY || secrets.DEV_VPS_SSH_KEY || secrets.RYZEN_SSH_KEY || secrets.VPS_SSH_KEY }}
+          HOST_IP: ${{ secrets.DEV_RYZEN_IP || secrets.DEV_VPS_IP || secrets.RYZEN_IP || secrets.VPS_IP }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/vps_key
+          chmod 600 ~/.ssh/vps_key
+          TARGET_IP="${HOST_IP:-76.13.234.127}"
+          cat <<EOF > ~/.ssh/config
+          Host vps
+              HostName $TARGET_IP
+              User root
+              IdentityFile ~/.ssh/vps_key
+              StrictHostKeyChecking no
+              UserKnownHostsFile /dev/null
+              ConnectTimeout 20
+              ServerAliveInterval 15
+              ServerAliveCountMax 3
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Enviar Pacote para VPS
+        run: scp shoppingmaps.tar.gz vps:/tmp/
+
+      - name: Subir Containers Isolados no Docker
+        run: |
+          ssh vps << 'ENDSSH'
+            set -euo pipefail
+            mkdir -p /opt/projects/shoppingmaps
+            tar -xzf /tmp/shoppingmaps.tar.gz -C /opt/projects/shoppingmaps
+            rm -f /tmp/shoppingmaps.tar.gz
+            cd /opt/projects/shoppingmaps
+
+            if [ ! -f .env ]; then
+              cat > .env <<ENVEOF
+NODE_ENV=production
+POSTGRES_USER=shoppingmaps
+POSTGRES_PASSWORD=$(openssl rand -hex 20)
+POSTGRES_DB=shoppingmaps_db
+REDIS_PASSWORD=$(openssl rand -hex 20)
+AUTO_MIGRATE=true
+ENABLE_SWAGGER=false
+CORS_ORIGIN=*
+CACHE_TTL_SECONDS=300
+SHOPPINGMAPS_API_BIND=0.0.0.0
+SHOPPINGMAPS_API_PORT=3600
+SHOPPINGMAPS_POSTGRES_PORT=5436
+SHOPPINGMAPS_REDIS_PORT=6383
+ENVEOF
+              chmod 600 .env
+            fi
+
+            set -a
+            . ./.env
+            set +a
+
+            docker compose up -d --build --remove-orphans
+
+            API_OK=0
+            for i in $(seq 1 30); do
+              if curl -fsS "http://127.0.0.1:${SHOPPINGMAPS_API_PORT:-3600}/health" | grep -q '"status":"ok"'; then
+                API_OK=1
+                break
+              fi
+              sleep 2
+            done
+
+            if [ "$API_OK" -ne 1 ]; then
+              docker compose logs --tail 60 || true
+              exit 1
+            fi
+
+            curl -fsS "http://127.0.0.1:${SHOPPINGMAPS_API_PORT:-3600}/health"
+            echo ""
+            curl -fsS "http://127.0.0.1:${SHOPPINGMAPS_API_PORT:-3600}/v1/malls"
+            echo ""
+            docker image prune -f
+            docker ps --filter "name=shoppingmaps"
+          ENDSSH

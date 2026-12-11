@@ -1,0 +1,688 @@
+{
+  "id": 1,
+  "slug": "villa-romana-florianopolis",
+  "displayName": "Villa Romana Shopping",
+  "country": "Brasil",
+  "countryCode": "BR",
+  "state": "Santa Catarina",
+  "stateCode": "SC",
+  "city": "Florianópolis",
+  "address": "Av. Madre Benvenuta, 687 - Santa Mônica",
+  "postalCode": "88035-000",
+  "coordinates": {
+    "latitude": -27.589825,
+    "longitude": -48.515096
+  },
+  "canvas": {
+    "width": 2400.0,
+    "height": 1200.0,
+    "corridorWidth": 320.0,
+    "initialZoom": 0.55,
+    "minZoom": 0.35,
+    "maxZoom": 3.0
+  },
+  "schemaVersion": "1.1.0",
+  "lastUpdated": "2026-11-03T10:00:00Z",
+  "searchKeywords": [
+    "villa romana",
+    "iguatemi florianopolis",
+    "santa monica",
+    "shopping floripa",
+    "madre benvenuta"
+  ],
+  "floors": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "levelOrder": -1,
+      "shortCode": "G",
+      "displayName": "Piso G - Garagem & Serviços",
+      "subtitle": "Carrefour, Estacionamento e Conveniência",
+      "stores": [
+        {
+          "id": "a0000001-0000-0000-0000-000000000001",
+          "storeNumber": "G-01",
+          "displayName": "Hipermercado Carrefour",
+          "category": "grocery",
+          "isAnchor": true,
+          "mapX": 140.0,
+          "mapY": 140.0,
+          "width": 860.0,
+          "height": 290.0,
+          "openingHours": "08:00 às 22:00",
+          "phone": "+55 48 3000-0001",
+          "tags": [
+            "mercado",
+            "compras",
+            "alimentos",
+            "padaria",
+            "conveniencia"
+          ]
+        },
+        {
+          "id": "a0000001-0000-0000-0000-000000000002",
+          "storeNumber": "G-10",
+          "displayName": "Caixas Eletrônicos 24h & Banco",
+          "category": "financial",
+          "isAnchor": false,
+          "mapX": 680.0,
+          "mapY": 770.0,
+          "width": 320.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "banco",
+            "saque",
+            "dinheiro",
+            "caixa 24 horas"
+          ]
+        },
+        {
+          "id": "a0000001-0000-0000-0000-000000000003",
+          "storeNumber": "G-VAL",
+          "displayName": "Estacionamento VIP & Valet",
+          "category": "parking",
+          "isAnchor": false,
+          "mapX": 140.0,
+          "mapY": 770.0,
+          "width": 500.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "estacionamento",
+            "ticket",
+            "pagamento",
+            "carro",
+            "valet"
+          ]
+        },
+        {
+          "id": "a0000001-0000-0000-0000-000000000004",
+          "storeNumber": "G-20",
+          "displayName": "Lava Rápido Ecológico DryWash",
+          "category": "services",
+          "isAnchor": false,
+          "mapX": 1400.0,
+          "mapY": 140.0,
+          "width": 420.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0020",
+          "tags": [
+            "lavagem",
+            "carro",
+            "estetica automotiva",
+            "limpeza"
+          ]
+        },
+        {
+          "id": "a0000001-0000-0000-0000-000000000005",
+          "storeNumber": "G-WC",
+          "displayName": "Sanitários Piso G",
+          "category": "restroom",
+          "isAnchor": false,
+          "mapX": 1860.0,
+          "mapY": 140.0,
+          "width": 220.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "banheiro",
+            "sanitarios",
+            "pcd"
+          ]
+        },
+        {
+          "id": "a0000001-0000-0000-0000-000000000006",
+          "storeNumber": "G-SAC",
+          "displayName": "Central de Atendimento & SAC",
+          "category": "services",
+          "isAnchor": false,
+          "mapX": 1400.0,
+          "mapY": 770.0,
+          "width": 440.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "sac",
+            "atendimento",
+            "ajuda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "levelOrder": 0,
+      "shortCode": "L1",
+      "displayName": "Piso L1 - Térreo",
+      "subtitle": "Grandes Âncoras, Moda e Acesso Principal",
+      "stores": [
+        {
+          "id": "b0000001-0000-0000-0000-000000000001",
+          "storeNumber": "L1-101",
+          "displayName": "Zara",
+          "category": "fashion",
+          "isAnchor": true,
+          "mapX": 140.0,
+          "mapY": 140.0,
+          "width": 520.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0101",
+          "tags": [
+            "roupa",
+            "feminina",
+            "masculina",
+            "moda espanhola",
+            "vestido"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000002",
+          "storeNumber": "L1-110",
+          "displayName": "Renner",
+          "category": "fashion",
+          "isAnchor": true,
+          "mapX": 1680.0,
+          "mapY": 140.0,
+          "width": 540.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0110",
+          "tags": [
+            "moda",
+            "departamento",
+            "calcados",
+            "acessorios",
+            "roupas"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000003",
+          "storeNumber": "L1-125",
+          "displayName": "Camicado",
+          "category": "home",
+          "isAnchor": false,
+          "mapX": 700.0,
+          "mapY": 140.0,
+          "width": 300.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0125",
+          "tags": [
+            "casa",
+            "decoracao",
+            "mesa",
+            "cama",
+            "banho",
+            "cozinha"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000004",
+          "storeNumber": "L1-130",
+          "displayName": "Livraria Leitura",
+          "category": "books",
+          "isAnchor": false,
+          "mapX": 140.0,
+          "mapY": 770.0,
+          "width": 480.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0130",
+          "tags": [
+            "livros",
+            "leitura",
+            "revistas",
+            "papelaria",
+            "presentes"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000005",
+          "storeNumber": "L1-140",
+          "displayName": "Ri Happy Brinquedos",
+          "category": "toys",
+          "isAnchor": false,
+          "mapX": 1680.0,
+          "mapY": 770.0,
+          "width": 340.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0140",
+          "tags": [
+            "brinquedos",
+            "criancas",
+            "jogos",
+            "lego",
+            "presentes"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000006",
+          "storeNumber": "L1-INF",
+          "displayName": "Balcão de Informações",
+          "category": "services",
+          "isAnchor": false,
+          "mapX": 1100.0,
+          "mapY": 340.0,
+          "width": 200.0,
+          "height": 80.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0100",
+          "tags": [
+            "informacoes",
+            "ajuda",
+            "achados e perdidos",
+            "concierge"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000007",
+          "storeNumber": "L1-FAM",
+          "displayName": "Espaço Família & Fraldário",
+          "category": "restroom",
+          "isAnchor": false,
+          "mapX": 1220.0,
+          "mapY": 780.0,
+          "width": 140.0,
+          "height": 270.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "fraldario",
+            "bebe",
+            "familia",
+            "crianca"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000008",
+          "storeNumber": "L1-WC",
+          "displayName": "Sanitários Piso L1",
+          "category": "restroom",
+          "isAnchor": false,
+          "mapX": 1040.0,
+          "mapY": 780.0,
+          "width": 140.0,
+          "height": 270.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "banheiro",
+            "sanitarios",
+            "pcd"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000009",
+          "storeNumber": "L1-150",
+          "displayName": "Starbucks Coffee",
+          "category": "coffee",
+          "isAnchor": false,
+          "mapX": 660.0,
+          "mapY": 770.0,
+          "width": 340.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "cafe",
+            "starbucks",
+            "frappuccino"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000010",
+          "storeNumber": "L1-160",
+          "displayName": "Vivara Joias",
+          "category": "jewelry",
+          "isAnchor": false,
+          "mapX": 1400.0,
+          "mapY": 140.0,
+          "width": 240.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "joias",
+            "relogios",
+            "ouro",
+            "prata",
+            "presente"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000011",
+          "storeNumber": "L1-170",
+          "displayName": "Pandora Joias",
+          "category": "jewelry",
+          "isAnchor": false,
+          "mapX": 1400.0,
+          "mapY": 770.0,
+          "width": 240.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "joias",
+            "charms",
+            "pulseiras"
+          ]
+        },
+        {
+          "id": "b0000001-0000-0000-0000-000000000012",
+          "storeNumber": "L1-180",
+          "displayName": "Track & Field",
+          "category": "fitness",
+          "isAnchor": false,
+          "mapX": 2040.0,
+          "mapY": 770.0,
+          "width": 220.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "esporte",
+            "fitness",
+            "corrida",
+            "roupas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "levelOrder": 1,
+      "shortCode": "L2",
+      "displayName": "Piso L2",
+      "subtitle": "Beleza, Cafeterias e Calçados",
+      "stores": [
+        {
+          "id": "c0000001-0000-0000-0000-000000000001",
+          "storeNumber": "L2-201",
+          "displayName": "Sephora",
+          "category": "beauty",
+          "isAnchor": false,
+          "mapX": 140.0,
+          "mapY": 140.0,
+          "width": 400.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0201",
+          "tags": [
+            "maquiagem",
+            "perfumes",
+            "cosmeticos",
+            "beleza",
+            "skincare"
+          ]
+        },
+        {
+          "id": "c0000001-0000-0000-0000-000000000002",
+          "storeNumber": "L2-208",
+          "displayName": "Adidas Originals",
+          "category": "footwear",
+          "isAnchor": false,
+          "mapX": 580.0,
+          "mapY": 140.0,
+          "width": 420.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0208",
+          "tags": [
+            "tenis",
+            "esportes",
+            "roupas",
+            "calcados",
+            "originals"
+          ]
+        },
+        {
+          "id": "c0000001-0000-0000-0000-000000000003",
+          "storeNumber": "L2-215",
+          "displayName": "Arezzo",
+          "category": "footwear",
+          "isAnchor": false,
+          "mapX": 1400.0,
+          "mapY": 140.0,
+          "width": 360.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0215",
+          "tags": [
+            "sapatos",
+            "femininos",
+            "sandalias",
+            "bolsas",
+            "acessorios"
+          ]
+        },
+        {
+          "id": "c0000001-0000-0000-0000-000000000004",
+          "storeNumber": "L2-K01",
+          "displayName": "Café Cultura",
+          "category": "coffee",
+          "isAnchor": false,
+          "mapX": 840.0,
+          "mapY": 560.0,
+          "width": 160.0,
+          "height": 90.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0250",
+          "tags": [
+            "cafe",
+            "expresso",
+            "cappuccino",
+            "brunch",
+            "doces"
+          ]
+        },
+        {
+          "id": "c0000001-0000-0000-0000-000000000005",
+          "storeNumber": "L2-K02",
+          "displayName": "Bacio di Latte",
+          "category": "coffee",
+          "isAnchor": false,
+          "mapX": 1400.0,
+          "mapY": 560.0,
+          "width": 160.0,
+          "height": 90.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "+55 48 3000-0251",
+          "tags": [
+            "sorvete",
+            "gelato",
+            "italiano",
+            "sobremesa"
+          ]
+        },
+        {
+          "id": "c0000001-0000-0000-0000-000000000006",
+          "storeNumber": "L2-250",
+          "displayName": "Bodytech Academia",
+          "category": "fitness",
+          "isAnchor": true,
+          "mapX": 1400.0,
+          "mapY": 770.0,
+          "width": 820.0,
+          "height": 290.0,
+          "openingHours": "06:00 às 22:00",
+          "phone": "+55 48 3000-0260",
+          "tags": [
+            "academia",
+            "musculacao",
+            "treino",
+            "fitness"
+          ]
+        },
+        {
+          "id": "c0000001-0000-0000-0000-000000000007",
+          "storeNumber": "L2-WC",
+          "displayName": "Sanitários Piso L2",
+          "category": "restroom",
+          "isAnchor": false,
+          "mapX": 140.0,
+          "mapY": 770.0,
+          "width": 220.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "banheiro",
+            "sanitarios",
+            "pcd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "44444444-4444-4444-4444-444444444444",
+      "levelOrder": 2,
+      "shortCode": "L3",
+      "displayName": "Piso L3 - Alimentação & Cinema",
+      "subtitle": "Gastronomia, Praça de Alimentação e Cinesystem",
+      "stores": [
+        {
+          "id": "d0000001-0000-0000-0000-000000000001",
+          "storeNumber": "L3-301",
+          "displayName": "Cinesystem Cinemas",
+          "category": "entertainment",
+          "isAnchor": true,
+          "mapX": 140.0,
+          "mapY": 140.0,
+          "width": 860.0,
+          "height": 290.0,
+          "openingHours": "13:00 às 23:00",
+          "phone": "+55 48 3000-0301",
+          "tags": [
+            "cinema",
+            "filmes",
+            "pipoca",
+            "ingressos",
+            "3d",
+            "cinesystem"
+          ]
+        },
+        {
+          "id": "d0000001-0000-0000-0000-000000000002",
+          "storeNumber": "L3-310",
+          "displayName": "Outback Steakhouse",
+          "category": "dining",
+          "isAnchor": true,
+          "mapX": 1400.0,
+          "mapY": 140.0,
+          "width": 420.0,
+          "height": 290.0,
+          "openingHours": "11:30 às 23:00",
+          "phone": "+55 48 3000-0310",
+          "tags": [
+            "restaurante",
+            "carnes",
+            "chopp",
+            "australiano",
+            "cebola"
+          ]
+        },
+        {
+          "id": "d0000001-0000-0000-0000-000000000003",
+          "storeNumber": "L3-320",
+          "displayName": "Madero Container",
+          "category": "dining",
+          "isAnchor": false,
+          "mapX": 1860.0,
+          "mapY": 140.0,
+          "width": 420.0,
+          "height": 290.0,
+          "openingHours": "11:30 às 22:30",
+          "phone": "+55 48 3000-0320",
+          "tags": [
+            "hamburguer",
+            "batata frita",
+            "restaurante",
+            "madero"
+          ]
+        },
+        {
+          "id": "d0000001-0000-0000-0000-000000000004",
+          "storeNumber": "L3-F01",
+          "displayName": "McDonald's",
+          "category": "fastfood",
+          "isAnchor": false,
+          "mapX": 140.0,
+          "mapY": 770.0,
+          "width": 260.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "fast food",
+            "hamburguer",
+            "mcdonalds",
+            "sorvete"
+          ]
+        },
+        {
+          "id": "d0000001-0000-0000-0000-000000000005",
+          "storeNumber": "L3-F02",
+          "displayName": "Burger King",
+          "category": "fastfood",
+          "isAnchor": false,
+          "mapX": 430.0,
+          "mapY": 770.0,
+          "width": 260.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "fast food",
+            "whopper",
+            "hamburguer",
+            "bk"
+          ]
+        },
+        {
+          "id": "d0000001-0000-0000-0000-000000000006",
+          "storeNumber": "L3-F03",
+          "displayName": "Spoleto",
+          "category": "dining",
+          "isAnchor": false,
+          "mapX": 720.0,
+          "mapY": 770.0,
+          "width": 260.0,
+          "height": 290.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "massa",
+            "italiano",
+            "spoleto",
+            "almoco"
+          ]
+        },
+        {
+          "id": "d0000001-0000-0000-0000-000000000007",
+          "storeNumber": "L3-WC",
+          "displayName": "Sanitários Piso L3",
+          "category": "restroom",
+          "isAnchor": false,
+          "mapX": 1040.0,
+          "mapY": 780.0,
+          "width": 180.0,
+          "height": 270.0,
+          "openingHours": "10:00 às 22:00",
+          "phone": "",
+          "tags": [
+            "banheiro",
+            "sanitarios",
+            "pcd"
+          ]
+        }
+      ]
+    }
+  ]
+}

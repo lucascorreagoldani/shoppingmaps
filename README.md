@@ -122,7 +122,14 @@ Exemplo: [`brazil-santacatarina-florianopolis-villaromanashopping.json`](ios/Sho
 
 ### Passo a Passo
 
-1. **Clone o repositório:**
+1. **Backend & Docker (VPS `vcguide-vps` — `/opt/projects/shoppingmaps`):**
+   Stack isolada (`shoppingmaps-api` na porta `3600`, `shoppingmaps-postgres` em `127.0.0.1:5436`, `shoppingmaps-redis` em `127.0.0.1:6383`) populada automaticamente pelos JSONs em `shared/configs/`:
+   ```bash
+   docker compose up -d --build
+   # Endpoints ativos (IP numérico temporário): http://76.13.234.127:3600/v1/malls
+   ```
+
+2. **Clone o repositório:**
    ```bash
    git clone https://github.com/SEU_USUARIO/shoppingmaps.git
    cd shoppingmaps
