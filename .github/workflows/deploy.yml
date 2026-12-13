@@ -93,10 +93,11 @@ jobs:
         run: |
           ssh vps << 'ENDSSH'
             set -euo pipefail
-            mkdir -p /opt/projects/shoppingmaps
-            tar -xzf /tmp/shoppingmaps.tar.gz -C /opt/projects/shoppingmaps
+            mkdir -p /opt/novectrum/shoppingmaps
+            tar -xzf /tmp/shoppingmaps.tar.gz -C /opt/novectrum/shoppingmaps
             rm -f /tmp/shoppingmaps.tar.gz
-            cd /opt/projects/shoppingmaps
+            cd /opt/novectrum/shoppingmaps
+            ln -sfn /opt/novectrum/shoppingmaps /opt/novectrum/shoppingmaps
 
             if [ ! -f .env ]; then
               printf '%s\n' \
