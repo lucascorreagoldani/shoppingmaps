@@ -53,7 +53,7 @@ jobs:
           retention-days: 1
 
   deploy-vps:
-    name: Deploy Isolado na VPS (vcguide-vps)
+    name: Deploy Isolado na VPS (Novactrum)
     needs: build-and-test
     runs-on: ubuntu-latest
     if: ${{ always() && (needs.build-and-test.result == 'success') }}
@@ -66,20 +66,30 @@ jobs:
 
       - name: Configurar SSH da VPS
         env:
-          SSH_KEY: ${{ secrets.DEV_RYZEN_SSH_KEY || secrets.DEV_VPS_SSH_KEY || secrets.RYZEN_SSH_KEY || secrets.VPS_SSH_KEY }}
-          HOST_IP: ${{ secrets.DEV_RYZEN_IP || secrets.DEV_VPS_IP || secrets.RYZEN_IP || secrets.VPS_IP }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST_IP: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
         run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$HOST_IP" ] || [ -z "$VPS_USER" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "Erro: Secrets VPS_HOST, VPS_USER, VPS_SSH_KEY e VPS_SSH_KNOWN_HOSTS sao obrigatorios."
+            exit 1
+          fi
           mkdir -p ~/.ssh
-          echo "$SSH_KEY" > ~/.ssh/vps_key
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/vps_key
           chmod 600 ~/.ssh/vps_key
-          TARGET_IP="${HOST_IP:-76.13.234.127}"
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
           cat <<EOF > ~/.ssh/config
           Host vps
-              HostName $TARGET_IP
-              User root
+              HostName $HOST_IP
+              User $VPS_USER
               IdentityFile ~/.ssh/vps_key
-              StrictHostKeyChecking no
-              UserKnownHostsFile /dev/null
+              IdentitiesOnly yes
+              StrictHostKeyChecking yes
+              UserKnownHostsFile ~/.ssh/known_hosts
               ConnectTimeout 20
               ServerAliveInterval 15
               ServerAliveCountMax 3
@@ -93,11 +103,10 @@ jobs:
         run: |
           ssh vps << 'ENDSSH'
             set -euo pipefail
-            mkdir -p /opt/novectrum/shoppingmaps
-            tar -xzf /tmp/shoppingmaps.tar.gz -C /opt/novectrum/shoppingmaps
+            mkdir -p /opt/novactrum/products/shoppingmaps
+            tar -xzf /tmp/shoppingmaps.tar.gz -C /opt/novactrum/products/shoppingmaps
             rm -f /tmp/shoppingmaps.tar.gz
-            cd /opt/novectrum/shoppingmaps
-            ln -sfn /opt/novectrum/shoppingmaps /opt/novectrum/shoppingmaps
+            cd /opt/novactrum/products/shoppingmaps
 
             if [ ! -f .env ]; then
               printf '%s\n' \
